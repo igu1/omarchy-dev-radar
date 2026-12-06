@@ -2,29 +2,35 @@
   "schemaVersion": 1,
   "id": "eesa.devradar",
   "name": "Dev Radar",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "eesa",
   "license": "MIT",
-  "description": "Compact developer menu bar item: running local dev servers (port, process, project) and Docker containers, with open and stop actions.",
+  "description": "Compact developer menu bar item: AI coding agents (and when they need you), pull requests and CI, git repos, dev servers, Docker and local databases.",
   "kinds": ["bar-widget"],
   "entryPoints": {
     "barWidget": "Panel.qml"
   },
   "barWidget": {
     "displayName": "Dev Radar",
-    "description": "Shows how many local dev servers are listening. Click for ports, projects and Docker containers; open them in the browser or stop them.",
+    "description": "Shows how many AI agents and dev servers are running and lights up when an agent waits for you. Click for agents, pull requests, repos, servers, Docker and new agent sessions.",
     "category": "System",
     "allowMultiple": false,
     "defaultSection": "right",
     "defaults": {
       "showCount": true,
+      "notify": true,
       "interval": 5,
-      "projectsDir": "~/Work"
+      "projectsDir": "~/Work",
+      "github": 120,
+      "demo": false
     },
     "schema": [
-      { "key": "projectsDir", "type": "string", "label": "Folder new agent sessions start in", "defaultValue": "~/Work" },
-      { "key": "showCount", "type": "boolean", "label": "Show server count in bar", "defaultValue": true },
-      { "key": "interval", "type": "integer", "label": "Bar refresh (seconds)", "min": 2, "max": 120, "step": 1, "defaultValue": 5 }
+      { "key": "showCount", "type": "boolean", "label": "Show agents + servers count in bar", "defaultValue": true },
+      { "key": "notify", "type": "boolean", "label": "Notify when an agent is waiting for you", "defaultValue": true },
+      { "key": "interval", "type": "integer", "label": "Bar refresh (seconds)", "min": 2, "max": 120, "step": 1, "defaultValue": 5 },
+      { "key": "projectsDir", "type": "string", "label": "Projects folder (repos scan and new sessions)", "defaultValue": "~/Work" },
+      { "key": "github", "type": "integer", "label": "GitHub pull request refresh (seconds, 0 = off)", "min": 0, "max": 3600, "step": 30, "defaultValue": 120 },
+      { "key": "demo", "type": "boolean", "label": "Demo mode (sample data, actions disabled)", "defaultValue": false }
     ]
   }
 }
