@@ -667,6 +667,8 @@ Panel {
     content: PanelKeyCatcher {
       anchors.fill: parent
       implicitHeight: column.implicitHeight
+      // Let typing reach the port finder instead of moving the cursor (h j k l).
+      blocked: filterField.activeFocus
       onCloseRequested: root.close()
       onTabRequested: function(direction) { root.switchPanel(direction) }
       onMoveRequested: function(dx, dy) { if (dy !== 0) flick.flickBy(dy) }
