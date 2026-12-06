@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "eesa.devradar",
+  "name": "Dev Radar",
+  "version": "1.0.0",
+  "author": "eesa",
+  "license": "MIT",
+  "description": "Compact developer menu bar item: running local dev servers (port, process, project) and Docker containers, with open and stop actions.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Dev Radar",
+    "description": "Shows how many local dev servers are listening. Click for ports, projects and Docker containers; open them in the browser or stop them.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "showCount": true,
+      "interval": 5,
+      "projectsDir": "~/Work"
+    },
+    "schema": [
+      { "key": "projectsDir", "type": "string", "label": "Folder new agent sessions start in", "defaultValue": "~/Work" },
+      { "key": "showCount", "type": "boolean", "label": "Show server count in bar", "defaultValue": true },
+      { "key": "interval", "type": "integer", "label": "Bar refresh (seconds)", "min": 2, "max": 120, "step": 1, "defaultValue": 5 }
+    ]
+  }
+}
